@@ -1,0 +1,514 @@
+
+======================================================================
+Model               : Decision Tree Classifier (class_weight='balanced')
+Parameters          : max_depth=15, min_samples_split=2, min_samples_leaf=1, class_weight='balanced', random_state=42
+Training Accuracy   : 0.7842
+Testing Accuracy    : 0.3429
+======================================================================
+
+Confusion Matrix:
+[[ 80  46  18  29   9]
+ [ 73 177  91  89  80]
+ [ 22  43  42  40  35]
+ [ 35  75  59  99  60]
+ [ 11  50  58  58 114]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.36      0.44      0.40       182
+           7       0.45      0.35      0.39       510
+           8       0.16      0.23      0.19       182
+           9       0.31      0.30      0.31       328
+          10       0.38      0.39      0.39       291
+
+    accuracy                           0.34      1493
+   macro avg       0.33      0.34      0.33      1493
+weighted avg       0.36      0.34      0.35      1493
+
+
+Feature Importance:
+                               Feature  Importance
+     Precipitation Corrected (mm/day)     0.125089
+   Temperature at 2 Meters Minimum (C)    0.109816
+    Relative Humidity at 2 Meters (%)     0.102773
+Wind Direction at 50 Meters (Degrees)     0.095455
+  Temperature at 2 Meters Maximum (C)     0.084222
+Wind Speed at 10 Meters Maximum (m/s)     0.082028
+ Specific Humidity at 2 Meters (g/kg)     0.079100
+        Wind Speed at 50 Meters (m/s)     0.062125
+               Surface Pressure (kPa)     0.057258
+  Wet Bulb Temperature at 2 Meters (C)    0.054733
+      Dew/Frost Point at 2 Meters (C)     0.046727
+          Temperature at 2 Meters (C)     0.039791
+ Wind Speed at 10 Meters Minimum (m/s)    0.037254
+           Earth Skin Temperature (C)     0.023632
+
+======================================================================
+Model               : Random Forest Classifier (class_weight='balanced')
+Parameters          : n_estimators=100, max_depth=None, min_samples_split=2, min_samples_leaf=1, class_weight='balanced', random_state=42
+Training Accuracy   : 1.0000
+Testing Accuracy    : 0.4133
+======================================================================
+
+Confusion Matrix:
+[[ 61 104   6  11   0]
+ [ 40 339  23  55  53]
+ [  4  94  20  31  33]
+ [ 20 145  15  88  60]
+ [  1 112  15  54 109]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.48      0.34      0.40       182
+           7       0.43      0.66      0.52       510
+           8       0.25      0.11      0.15       182
+           9       0.37      0.27      0.31       328
+          10       0.43      0.37      0.40       291
+
+    accuracy                           0.41      1493
+   macro avg       0.39      0.35      0.36      1493
+weighted avg       0.40      0.41      0.39      1493
+
+
+Feature Importance:
+                               Feature  Importance
+     Precipitation Corrected (mm/day)     0.098601
+    Relative Humidity at 2 Meters (%)     0.086042
+   Temperature at 2 Meters Minimum (C)    0.081040
+ Specific Humidity at 2 Meters (g/kg)     0.079902
+Wind Speed at 10 Meters Maximum (m/s)     0.076213
+  Temperature at 2 Meters Maximum (C)     0.076023
+Wind Direction at 50 Meters (Degrees)     0.072154
+               Surface Pressure (kPa)     0.071516
+      Dew/Frost Point at 2 Meters (C)     0.069606
+        Wind Speed at 50 Meters (m/s)     0.067635
+  Wet Bulb Temperature at 2 Meters (C)    0.065620
+          Temperature at 2 Meters (C)     0.060146
+           Earth Skin Temperature (C)     0.059477
+ Wind Speed at 10 Meters Minimum (m/s)    0.036025
+
+======================================================================
+Model               : Support Vector Machine (SVC with class_weight='balanced')
+Parameters          : kernel='rbf', C=1.0, gamma='scale', class_weight='balanced', random_state=42
+Feature Scaling     : StandardScaler
+Training Accuracy   : 0.3500
+Testing Accuracy    : 0.3208
+======================================================================
+
+Confusion Matrix:
+[[140  23  11   4   4]
+ [171 103 115  67  54]
+ [ 36  27  63  21  35]
+ [ 89  39  78  62  60]
+ [ 31  30  70  49 111]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.30      0.77      0.43       182
+           7       0.46      0.20      0.28       510
+           8       0.19      0.35      0.24       182
+           9       0.31      0.19      0.23       328
+          10       0.42      0.38      0.40       291
+
+    accuracy                           0.32      1493
+   macro avg       0.34      0.38      0.32      1493
+weighted avg       0.37      0.32      0.31      1493
+
+###########################################################################################
+###########################################################################################
+###########################################################################################
+
+======================================================================
+Model               : K-Nearest Neighbors (KNN) [Engineered Features]
+Parameters          : n_neighbors=5, weights='distance'
+Feature Scaling     : StandardScaler
+Training Accuracy   : 1.0000
+Testing Accuracy    : 0.3925
+======================================================================
+
+Confusion Matrix:
+[[ 69  82   3  23   5]
+ [ 44 296  35  88  47]
+ [  5  82  27  40  28]
+ [ 21 135  24  88  60]
+ [  5  80  23  77 106]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.48      0.38      0.42       182
+           7       0.44      0.58      0.50       510
+           8       0.24      0.15      0.18       182
+           9       0.28      0.27      0.27       328
+          10       0.43      0.36      0.39       291
+
+    accuracy                           0.39      1493
+   macro avg       0.37      0.35      0.35      1493
+weighted avg       0.38      0.39      0.38      1493
+
+
+======================================================================
+Model               : Decision Tree (Balanced + Engineered Features)
+Parameters          : max_depth=15, min_samples_split=2, min_samples_leaf=1, class_weight='balanced', random_state=42
+Training Accuracy   : 0.8427
+Testing Accuracy    : 0.3349
+======================================================================
+
+Confusion Matrix:
+[[ 92  51  12  22   5]
+ [ 84 191  88  74  73]
+ [ 15  58  35  33  41]
+ [ 50  80  51  72  75]
+ [ 17  54  41  69 110]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.36      0.51      0.42       182
+           7       0.44      0.37      0.40       510
+           8       0.15      0.19      0.17       182
+           9       0.27      0.22      0.24       328
+          10       0.36      0.38      0.37       291
+
+    accuracy                           0.33      1493
+   macro avg       0.32      0.33      0.32      1493
+weighted avg       0.34      0.33      0.34      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.130097
+                    Diurnal_Temp_Range    0.109873
+     Precipitation Corrected (mm/day)     0.103009
+    Relative Humidity at 2 Meters (%)     0.090162
+Wind Speed at 10 Meters Maximum (m/s)     0.086077
+                       Precip_3Day_Sum    0.084522
+ Specific Humidity at 2 Meters (g/kg)     0.078076
+          Temperature at 2 Meters (C)     0.073973
+        Wind Speed at 50 Meters (m/s)     0.067059
+                          Wind_Dir_Cos    0.061723
+                          Wind_Dir_Sin    0.059156
+               Surface Pressure (kPa)     0.056274
+
+======================================================================
+Model               : Random Forest (Balanced + Regularized + Engineered)
+Parameters          : n_estimators=200, max_depth=15, min_samples_split=5, min_samples_leaf=2, class_weight='balanced', random_state=42
+Training Accuracy   : 0.9737
+Testing Accuracy    : 0.4454
+======================================================================
+
+Confusion Matrix:
+[[116  53   1  11   1]
+ [ 68 284  47  60  51]
+ [  6  75  34  33  34]
+ [ 38 107  30  83  70]
+ [  4  74  19  46 148]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.50      0.64      0.56       182
+           7       0.48      0.56      0.51       510
+           8       0.26      0.19      0.22       182
+           9       0.36      0.25      0.30       328
+          10       0.49      0.51      0.50       291
+
+    accuracy                           0.45      1493
+   macro avg       0.42      0.43      0.42      1493
+weighted avg       0.43      0.45      0.43      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.131110
+     Precipitation Corrected (mm/day)     0.101642
+    Relative Humidity at 2 Meters (%)     0.095493
+                       Precip_3Day_Sum    0.093675
+ Specific Humidity at 2 Meters (g/kg)     0.089533
+                    Diurnal_Temp_Range    0.087641
+Wind Speed at 10 Meters Maximum (m/s)     0.075797
+          Temperature at 2 Meters (C)     0.072713
+                          Wind_Dir_Sin    0.064618
+        Wind Speed at 50 Meters (m/s)     0.063152
+               Surface Pressure (kPa)     0.062860
+                          Wind_Dir_Cos    0.061766
+
+======================================================================
+Model               : Support Vector Machine (Balanced + Engineered)
+Parameters          : kernel='rbf', C=2.0, gamma='scale', class_weight='balanced', random_state=42
+Feature Scaling     : StandardScaler
+Training Accuracy   : 0.4567
+Testing Accuracy    : 0.4059
+======================================================================
+
+Confusion Matrix:
+[[153  17   5   4   3]
+ [130 160 121  56  43]
+ [ 11  31  80  20  40]
+ [ 63  47  87  69  62]
+ [ 15  38  64  30 144]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.41      0.84      0.55       182
+           7       0.55      0.31      0.40       510
+           8       0.22      0.44      0.30       182
+           9       0.39      0.21      0.27       328
+          10       0.49      0.49      0.49       291
+
+    accuracy                           0.41      1493
+   macro avg       0.41      0.46      0.40      1493
+weighted avg       0.44      0.41      0.40      1493
+
+
+======================================================================
+Model               : Neural Network (MLP Classifier) [Engineered Features]
+Architecture        : hidden_layers=(128, 64), activation='relu', solver='adam'
+Feature Scaling     : StandardScaler
+Training Accuracy   : 0.6205
+Testing Accuracy    : 0.5104
+======================================================================
+
+Confusion Matrix:
+[[129  46   2   3   2]
+ [ 40 338  23  42  67]
+ [  3  74  30  28  47]
+ [ 23 112  28  98  67]
+ [  1  60  19  44 167]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.66      0.71      0.68       182
+           7       0.54      0.66      0.59       510
+           8       0.29      0.16      0.21       182
+           9       0.46      0.30      0.36       328
+          10       0.48      0.57      0.52       291
+
+    accuracy                           0.51      1493
+   macro avg       0.48      0.48      0.47      1493
+weighted avg       0.49      0.51      0.49      1493
+
+
+======================================================================
+Model                   : Random Forest with Grid Search [Engineered Dataset]
+09:40:42
+Best Parameters         : {'max_depth': 20, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'min_samples_split': 5, 'n_estimators': 300}
+Best CV Accuracy        : 0.4721
+Training Accuracy       : 0.9896
+Testing Accuracy        : 0.4682
+======================================================================
+
+Confusion Matrix:
+[[ 78  97   0   7   0]
+ [ 31 380  16  47  36]
+ [  0 105  15  34  28]
+ [ 17 155  11  85  60]
+ [  2 101   5  42 141]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.61      0.43      0.50       182
+           7       0.45      0.75      0.56       510
+           8       0.32      0.08      0.13       182
+           9       0.40      0.26      0.31       328
+          10       0.53      0.48      0.51       291
+
+    accuracy                           0.47      1493
+   macro avg       0.46      0.40      0.40      1493
+weighted avg       0.46      0.47      0.44      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.121551
+     Precipitation Corrected (mm/day)     0.102576
+                       Precip_3Day_Sum    0.093465
+                    Diurnal_Temp_Range    0.091673
+    Relative Humidity at 2 Meters (%)     0.089054
+ Specific Humidity at 2 Meters (g/kg)     0.084363
+Wind Speed at 10 Meters Maximum (m/s)     0.080874
+          Temperature at 2 Meters (C)     0.073795
+        Wind Speed at 50 Meters (m/s)     0.067392
+                          Wind_Dir_Sin    0.067002
+                          Wind_Dir_Cos    0.065608
+               Surface Pressure (kPa)     0.062645
+
+
+###########################################################################################
+###########################################################################################
+###########################################################################################
+
+
+======================================================================
+Model               : K-Nearest Neighbors (KNN) [Engineered Features]
+09:42:28
+Parameters          : n_neighbors=5, weights='distance'
+Feature Scaling     : StandardScaler
+Training Accuracy   : 1.0000
+Testing Accuracy    : 0.4253
+======================================================================
+
+Confusion Matrix:
+[[ 78  71   6  23   4]
+ [ 49 298  34  77  52]
+ [  6  65  44  43  24]
+ [ 28 111  33 103  53]
+ [  5  69  35  70 112]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.47      0.43      0.45       182
+           7       0.49      0.58      0.53       510
+           8       0.29      0.24      0.26       182
+           9       0.33      0.31      0.32       328
+          10       0.46      0.38      0.42       291
+
+    accuracy                           0.43      1493
+   macro avg       0.41      0.39      0.40      1493
+weighted avg       0.42      0.43      0.42      1493
+
+
+======================================================================
+Model               : Decision Tree (Balanced + Engineered Features)
+09:42:31
+Parameters          : max_depth=15, min_samples_split=2, min_samples_leaf=1, class_weight='balanced', random_state=42
+Training Accuracy   : 0.8395
+Testing Accuracy    : 0.3537
+======================================================================
+
+Confusion Matrix:
+[[ 91  44  13  28   6]
+ [ 64 172  81  99  94]
+ [  8  41  46  39  48]
+ [ 39  65  51  92  81]
+ [  9  42  47  66 127]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.43      0.50      0.46       182
+           7       0.47      0.34      0.39       510
+           8       0.19      0.25      0.22       182
+           9       0.28      0.28      0.28       328
+          10       0.36      0.44      0.39       291
+
+    accuracy                           0.35      1493
+   macro avg       0.35      0.36      0.35      1493
+weighted avg       0.37      0.35      0.36      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.179110
+    Relative Humidity at 2 Meters (%)     0.146290
+ Specific Humidity at 2 Meters (g/kg)     0.144537
+                    Diurnal_Temp_Range    0.140432
+     Precipitation Corrected (mm/day)     0.138138
+Wind Speed at 10 Meters Maximum (m/s)     0.126044
+                       Precip_3Day_Sum    0.125448
+
+======================================================================
+Model               : Random Forest (Balanced + Regularized + Engineered)
+09:42:33
+Parameters          : n_estimators=200, max_depth=15, min_samples_split=5, min_samples_leaf=2, class_weight='balanced', random_state=42
+Training Accuracy   : 0.9518
+Testing Accuracy    : 0.4494
+======================================================================
+
+Confusion Matrix:
+[[111  58   8   3   2]
+ [ 72 279  42  59  58]
+ [  6  72  41  30  33]
+ [ 39 103  35  93  58]
+ [  8  70  20  46 147]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.47      0.61      0.53       182
+           7       0.48      0.55      0.51       510
+           8       0.28      0.23      0.25       182
+           9       0.40      0.28      0.33       328
+          10       0.49      0.51      0.50       291
+
+    accuracy                           0.45      1493
+   macro avg       0.43      0.43      0.42      1493
+weighted avg       0.44      0.45      0.44      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.176178
+     Precipitation Corrected (mm/day)     0.146009
+ Specific Humidity at 2 Meters (g/kg)     0.144555
+    Relative Humidity at 2 Meters (%)     0.143244
+                       Precip_3Day_Sum    0.137494
+                    Diurnal_Temp_Range    0.131853
+Wind Speed at 10 Meters Maximum (m/s)     0.120669
+
+======================================================================
+Model               : Support Vector Machine (Balanced + Engineered)
+09:42:39
+Parameters          : kernel='rbf', C=2.0, gamma='scale', class_weight='balanced', random_state=42
+Feature Scaling     : StandardScaler
+Training Accuracy   : 0.4255
+Testing Accuracy    : 0.3724
+======================================================================
+
+Confusion Matrix:
+[[150  17   7   6   2]
+ [136 139 133  54  48]
+ [ 14  35  68  27  38]
+ [ 73  48  84  53  70]
+ [ 16  32  61  36 146]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.39      0.82      0.53       182
+           7       0.51      0.27      0.36       510
+           8       0.19      0.37      0.25       182
+           9       0.30      0.16      0.21       328
+          10       0.48      0.50      0.49       291
+
+    accuracy                           0.37      1493
+   macro avg       0.37      0.43      0.37      1493
+weighted avg       0.41      0.37      0.36      1493
+
+
+======================================================================
+Model               : Neural Network (MLP Classifier) [Engineered Features]
+Timestamp           : 2026-09-15 09:42:51
+Architecture        : hidden_layers=(128, 64), activation='relu', solver='adam'
+Feature Scaling     : StandardScaler
+Training Accuracy   : 0.5882
+Testing Accuracy    : 0.4782
+======================================================================
+
+Confusion Matrix:
+[[106  62   1  12   1]
+ [ 43 343  21  53  50]
+ [  3  79  31  29  40]
+ [ 28 142  15  80  63]
+ [  5  82  12  38 154]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.57      0.58      0.58       182
+           7       0.48      0.67      0.56       510
+           8       0.39      0.17      0.24       182
+           9       0.38      0.24      0.30       328
+          10       0.50      0.53      0.51       291
+
+    accuracy                           0.48      1493
+   macro avg       0.46      0.44      0.44      1493
+weighted avg       0.46      0.48      0.46      1493
+

@@ -1,0 +1,83 @@
+{
+  "experiment": "exp5_multimodel_stacking_monsoon",
+  "description": "3-Way Stacking Ensemble (LightGBM 40% + CatBoost 35% + XGBoost 25%) on Monsoon dataset with 29 selected features",
+  "train_samples": 113361,
+  "test_samples": 31565,
+  "test_floods": 408,
+  "test_dry": 31157,
+  "roc_auc": 0.7215,
+  "pr_auc": 0.0379,
+  "individual_models": {
+    "lightgbm_roc": 0.7136,
+    "catboost_roc": 0.7252,
+    "xgboost_roc": 0.7114
+  },
+  "thresholds": {
+    "0.5": {
+      "tp": 193,
+      "fn": 215,
+      "fp": 6760,
+      "tn": 24397,
+      "recall": 47.3,
+      "precision": 2.78,
+      "f1": 0.0524,
+      "accuracy": 77.9,
+      "far": 21.7
+    },
+    "0.4": {
+      "tp": 248,
+      "fn": 160,
+      "fp": 9560,
+      "tn": 21597,
+      "recall": 60.78,
+      "precision": 2.53,
+      "f1": 0.0486,
+      "accuracy": 69.21,
+      "far": 30.68
+    },
+    "0.35": {
+      "tp": 270,
+      "fn": 138,
+      "fp": 11159,
+      "tn": 19998,
+      "recall": 66.18,
+      "precision": 2.36,
+      "f1": 0.0456,
+      "accuracy": 64.21,
+      "far": 35.82
+    },
+    "0.3": {
+      "tp": 302,
+      "fn": 106,
+      "fp": 12891,
+      "tn": 18266,
+      "recall": 74.02,
+      "precision": 2.29,
+      "f1": 0.0444,
+      "accuracy": 58.82,
+      "far": 41.37
+    },
+    "0.2": {
+      "tp": 346,
+      "fn": 62,
+      "fp": 17526,
+      "tn": 13631,
+      "recall": 84.8,
+      "precision": 1.94,
+      "f1": 0.0379,
+      "accuracy": 44.28,
+      "far": 56.25
+    },
+    "0.1": {
+      "tp": 391,
+      "fn": 17,
+      "fp": 23214,
+      "tn": 7943,
+      "recall": 95.83,
+      "precision": 1.66,
+      "f1": 0.0326,
+      "accuracy": 26.4,
+      "far": 74.51
+    }
+  }
+}

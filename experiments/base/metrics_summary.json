@@ -1,0 +1,77 @@
+{
+  "experiment": "base",
+  "description": "Full year baseline with all features and default LightGBM scale_pos_weight",
+  "total_test_samples": 56893,
+  "positive_samples": 518,
+  "negative_samples": 56375,
+  "roc_auc": 0.8183,
+  "pr_auc": 0.0372,
+  "thresholds": {
+    "0.5": {
+      "tp": 227,
+      "fn": 291,
+      "fp": 6494,
+      "tn": 49881,
+      "recall": 43.82,
+      "precision": 3.38,
+      "f1": 0.0627,
+      "accuracy": 88.07,
+      "far": 11.52
+    },
+    "0.4": {
+      "tp": 268,
+      "fn": 250,
+      "fp": 8144,
+      "tn": 48231,
+      "recall": 51.74,
+      "precision": 3.19,
+      "f1": 0.06,
+      "accuracy": 85.25,
+      "far": 14.45
+    },
+    "0.35": {
+      "tp": 294,
+      "fn": 224,
+      "fp": 9046,
+      "tn": 47329,
+      "recall": 56.76,
+      "precision": 3.15,
+      "f1": 0.0596,
+      "accuracy": 83.71,
+      "far": 16.05
+    },
+    "0.3": {
+      "tp": 314,
+      "fn": 204,
+      "fp": 10097,
+      "tn": 46278,
+      "recall": 60.62,
+      "precision": 3.02,
+      "f1": 0.0575,
+      "accuracy": 81.89,
+      "far": 17.91
+    },
+    "0.2": {
+      "tp": 358,
+      "fn": 160,
+      "fp": 12629,
+      "tn": 43746,
+      "recall": 69.11,
+      "precision": 2.76,
+      "f1": 0.053,
+      "accuracy": 77.52,
+      "far": 22.4
+    },
+    "0.1": {
+      "tp": 412,
+      "fn": 106,
+      "fp": 16289,
+      "tn": 40086,
+      "recall": 79.54,
+      "precision": 2.47,
+      "f1": 0.0479,
+      "accuracy": 71.18,
+      "far": 28.89
+    }
+  }
+}

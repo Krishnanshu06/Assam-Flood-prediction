@@ -1,0 +1,78 @@
+{
+  "experiment": "exp1_monsoon_only",
+  "description": "Dataset restricted to April\u2013October (months 4\u201310) with full feature set",
+  "train_samples": 113361,
+  "test_samples": 31565,
+  "test_floods": 408,
+  "test_dry": 31157,
+  "roc_auc": 0.7412,
+  "pr_auc": 0.0313,
+  "thresholds": {
+    "0.5": {
+      "tp": 147,
+      "fn": 261,
+      "fp": 4362,
+      "tn": 26795,
+      "recall": 36.03,
+      "precision": 3.26,
+      "f1": 0.0598,
+      "accuracy": 85.35,
+      "far": 14.0
+    },
+    "0.4": {
+      "tp": 198,
+      "fn": 210,
+      "fp": 5901,
+      "tn": 25256,
+      "recall": 48.53,
+      "precision": 3.25,
+      "f1": 0.0609,
+      "accuracy": 80.64,
+      "far": 18.94
+    },
+    "0.35": {
+      "tp": 217,
+      "fn": 191,
+      "fp": 6780,
+      "tn": 24377,
+      "recall": 53.19,
+      "precision": 3.1,
+      "f1": 0.0586,
+      "accuracy": 77.92,
+      "far": 21.76
+    },
+    "0.3": {
+      "tp": 235,
+      "fn": 173,
+      "fp": 7765,
+      "tn": 23392,
+      "recall": 57.6,
+      "precision": 2.94,
+      "f1": 0.0559,
+      "accuracy": 74.85,
+      "far": 24.92
+    },
+    "0.2": {
+      "tp": 269,
+      "fn": 139,
+      "fp": 10366,
+      "tn": 20791,
+      "recall": 65.93,
+      "precision": 2.53,
+      "f1": 0.0487,
+      "accuracy": 66.72,
+      "far": 33.27
+    },
+    "0.1": {
+      "tp": 325,
+      "fn": 83,
+      "fp": 14273,
+      "tn": 16884,
+      "recall": 79.66,
+      "precision": 2.23,
+      "f1": 0.0433,
+      "accuracy": 54.52,
+      "far": 45.81
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "exp6_ground_gauge_telemetry",
+  "description": "Integration of physical CWC water level telemetry (m, dH/dt, Danger Level exceedance)",
+  "records_evaluated": 681,
+  "floods_count": 14,
+  "without_gauge": {
+    "roc_auc": 0.6489,
+    "pr_auc": 0.0703,
+    "recall": 35.71,
+    "false_alarms": 175,
+    "far": 26.24,
+    "accuracy": 72.98
+  },
+  "with_gauge": {
+    "roc_auc": 0.6516,
+    "pr_auc": 0.0365,
+    "recall": 28.57,
+    "false_alarms": 104,
+    "far": 15.59,
+    "accuracy": 83.26
+  }
+}

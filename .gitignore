@@ -1,0 +1,27 @@
+# Secrets & Credentials (NEVER commit API keys)
+api_info.txt
+.cdsapirc
+.env
+.env.*
+
+# Large Raw & Processed Datasets (>50-100 MB GitHub limits; regenerated via main.py)
+data/raw/era5_land/
+data/processed/era5_land_daily.csv
+data/processed/era5_land_flood_features.csv
+*.nc
+*.nc4
+*.grib
+
+# Training Logs & Caches
+catboost_info/
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# IDE & OS Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp

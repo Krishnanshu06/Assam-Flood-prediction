@@ -1,0 +1,78 @@
+{
+  "experiment": "exp4_cost_sensitive_fpr_penalty",
+  "description": "Monsoon dataset + 29 features + Hard negative sample weighting on high-rain dry days to slash false alarms",
+  "train_samples": 113361,
+  "test_samples": 31565,
+  "test_floods": 408,
+  "test_dry": 31157,
+  "roc_auc": 0.7121,
+  "pr_auc": 0.0329,
+  "thresholds": {
+    "0.5": {
+      "tp": 44,
+      "fn": 364,
+      "fp": 716,
+      "tn": 30441,
+      "recall": 10.78,
+      "precision": 5.79,
+      "f1": 0.0753,
+      "accuracy": 96.58,
+      "far": 2.3
+    },
+    "0.4": {
+      "tp": 57,
+      "fn": 351,
+      "fp": 1143,
+      "tn": 30014,
+      "recall": 13.97,
+      "precision": 4.75,
+      "f1": 0.0709,
+      "accuracy": 95.27,
+      "far": 3.67
+    },
+    "0.35": {
+      "tp": 66,
+      "fn": 342,
+      "fp": 1438,
+      "tn": 29719,
+      "recall": 16.18,
+      "precision": 4.39,
+      "f1": 0.069,
+      "accuracy": 94.36,
+      "far": 4.62
+    },
+    "0.3": {
+      "tp": 74,
+      "fn": 334,
+      "fp": 1816,
+      "tn": 29341,
+      "recall": 18.14,
+      "precision": 3.92,
+      "f1": 0.0644,
+      "accuracy": 93.19,
+      "far": 5.83
+    },
+    "0.2": {
+      "tp": 101,
+      "fn": 307,
+      "fp": 3049,
+      "tn": 28108,
+      "recall": 24.75,
+      "precision": 3.21,
+      "f1": 0.0568,
+      "accuracy": 89.37,
+      "far": 9.79
+    },
+    "0.1": {
+      "tp": 183,
+      "fn": 225,
+      "fp": 6153,
+      "tn": 25004,
+      "recall": 44.85,
+      "precision": 2.89,
+      "f1": 0.0543,
+      "accuracy": 79.79,
+      "far": 19.75
+    }
+  }
+}

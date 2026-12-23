@@ -1,0 +1,44 @@
+
+======================================================================
+Model               : Decision Tree Classifier (class_weight='balanced')
+Timestamp           : 2026-09-15 09:34:00
+Parameters          : max_depth=15, min_samples_split=2, min_samples_leaf=1, class_weight='balanced', random_state=42
+Training Accuracy   : 0.8427
+Testing Accuracy    : 0.3349
+======================================================================
+
+Confusion Matrix:
+[[ 92  51  12  22   5]
+ [ 84 191  88  74  73]
+ [ 15  58  35  33  41]
+ [ 50  80  51  72  75]
+ [ 17  54  41  69 110]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           6       0.36      0.51      0.42       182
+           7       0.44      0.37      0.40       510
+           8       0.15      0.19      0.17       182
+           9       0.27      0.22      0.24       328
+          10       0.36      0.38      0.37       291
+
+    accuracy                           0.33      1493
+   macro avg       0.32      0.33      0.32      1493
+weighted avg       0.34      0.33      0.34      1493
+
+
+Feature Importance:
+                               Feature  Importance
+                       Precip_7Day_Sum    0.130097
+                    Diurnal_Temp_Range    0.109873
+     Precipitation Corrected (mm/day)     0.103009
+    Relative Humidity at 2 Meters (%)     0.090162
+Wind Speed at 10 Meters Maximum (m/s)     0.086077
+                       Precip_3Day_Sum    0.084522
+ Specific Humidity at 2 Meters (g/kg)     0.078076
+          Temperature at 2 Meters (C)     0.073973
+        Wind Speed at 50 Meters (m/s)     0.067059
+                          Wind_Dir_Cos    0.061723
+                          Wind_Dir_Sin    0.059156
+               Surface Pressure (kPa)     0.056274
