@@ -8,18 +8,24 @@
 ![Time Span](https://img.shields.io/badge/Data-1967--2023%20(687k%20obs)-green)
 ![License](https://img.shields.io/badge/License-MIT-slate)
 
+> ### Primary Research Paper & Case Study
+> **["Machine Learning for Flood Forecasting in the Brahmaputra Basin, Assam, India: A District-Level Case Study"](Assam_Flood_ML_IEEE_Paper.docx)**  
+> **Author:** Krishnanshu Agrawal — School of Electrical Engineering, Vellore Institute of Technology (VIT), Vellore, India  
+> **Full IEEE Manuscript (`.docx`):** [`Assam_Flood_ML_IEEE_Paper.docx`](Assam_Flood_ML_IEEE_Paper.docx)  
+> *This manuscript documents the complete study area formulation, 57-year multi-source data fusion, 72-feature physical hydrology taxonomy, dual-model architecture, six controlled onset-detection experiments, CWC gauge telemetry integration, operational system comparison (GloFAS / Google Flood Hub), and transboundary/embankment failure analysis.*
+
 ---
 
 ## Overview
 
-Every monsoon, floods across the **Brahmaputra and Barak River Basins** affect millions of residents across Assam. Forecasting these events at the administrative district level requires addressing two distinct operational challenges:
+Every monsoon, floods across the **Brahmaputra and Barak River Basins** affect over 40% of Assam's land area and tens of millions of residents. Forecasting these events at the administrative district level requires addressing two distinct operational challenges:
 
-1. **Multi-Source Hydrological Physics:** Local rainfall alone does not drive Brahmaputra flooding—over half of the inflow originates from upstream Himalayan snowmelt and tributary catchments (Subansiri, Siang, Manas/Beki, Jia Bharali, Dibang/Lohit, and Barak).
+1. **Multi-Source Hydrological Physics & Transboundary Blind Spots:** Local rainfall alone does not drive Brahmaputra flooding—over half of the inflow originates from upstream Himalayan snowmelt and tributary catchments (Subansiri, Siang, Manas/Beki, Jia Bharali, Dibang/Lohit, and Barak).
 2. **The Rare-Event Accuracy Paradox:** Predicting whether an ongoing flood continues tomorrow is dominated by flood persistence (`flood_lag_1d`). Predicting whether a **brand-new flood will start tomorrow from a dry day** ($0 \rightarrow 1$) is an extreme rare-event problem (**0.91% positive rate** in the 2018–2023 test set: 518 onsets out of 56,893 dry days). A naive all-zero classifier scores **99.09% accuracy** while catching **0 floods**.
 
 To solve both problems cleanly without target leakage, this repository implements a **Dual-Architecture Forecasting System**:
 - **Model 1 (State Progression Tracker):** Calibrated stacking ensemble (`LightGBM + CatBoost + XGBoost`) tracking daily flood state across all days (**98.07% accuracy**, **0.9924 ROC-AUC**, **96.65% recall**).
-- **Model 2 (New Flood Onset Detector):** Dedicated genesis classifier trained strictly on dry starting days (`flood_lag_1d == 0`) with autoregressive flood lags removed, evaluated across 7 systematic experiments (`base` + `exp1`–`exp6`) including physical feature pruning, hard negative mining, 3-way ensembling, and in-situ **Central Water Commission (CWC)** river water level telemetry.
+- **Model 2 (New Flood Onset Detector):** Dedicated genesis classifier trained strictly on dry starting days (`flood_lag_1d == 0`) with autoregressive flood lags removed, evaluated across 6 controlled experiments (`base` + `exp1`–`exp6`) including physical feature pruning, hard negative mining, 3-way ensembling, and in-situ **Central Water Commission (CWC)** river water level telemetry.
 
 ---
 
@@ -121,14 +127,30 @@ Integrating real ultrasonic water-level telemetry from **CWC Station `ESTL303` (
 
 ---
 
+## Research Paper & Technical Reports
+
+| Document | Format | Description |
+| :--- | :---: | :--- |
+| **[`Assam_Flood_ML_IEEE_Paper.docx`](Assam_Flood_ML_IEEE_Paper.docx)** | **IEEE Word (`.docx`)** | **Primary research paper & district-level case study manuscript** covering study area, data fusion, 72-feature taxonomy, dual models, 6 experiments, CWC telemetry, and limitations. |
+| [`reports/ASSAM_FLOOD_ML_CASE_STUDY.md`](reports/ASSAM_FLOOD_ML_CASE_STUDY.md) | Markdown | Detailed technical case study companion with experimental breakdowns and operational benchmark comparison. |
+| [`reports/DATA_PREPARATION_TECHNICAL_MANUAL.md`](reports/DATA_PREPARATION_TECHNICAL_MANUAL.md) | Markdown | Data engineering manual covering district name harmonization, Haversine grid matching, and unit conversions. |
+| [`reports/data_audit_report.md`](reports/data_audit_report.md) | Markdown | Automated data completeness and physical bounds audit report. |
+| [`reports/model_evaluation_report.md`](reports/model_evaluation_report.md) | Markdown | Automated Model 1 evaluation report. |
+| [`experiments/EXPERIMENT_RESULTS_REPORT.md`](experiments/EXPERIMENT_RESULTS_REPORT.md) | Markdown | Master benchmark comparison across `base` and `exp1`–`exp6`. |
+
+---
+
 ## Repository Structure
 
 ```text
+├── Assam_Flood_ML_IEEE_Paper.docx       # Primary IEEE case study manuscript
+├── README.md                            # Project overview, visual results & reproduction guide
 ├── main.py                              # End-to-end CLI pipeline (inventory -> weather -> features -> audit -> train -> infer)
 ├── show_evaluation.py                   # Interactive benchmark, confusion matrix & live inference demo
 ├── requirements.txt                     # Python dependencies
 ├── api_info.example.txt                 # Template for Copernicus CDS API credentials (copy to api_info.txt)
 ├── India_Flood_Inventory_v3.csv         # IIT Delhi India Flood Inventory v3 input dataset
+├── LICENSE                              # MIT License
 ├── src/
 │   ├── config.py                        # 33 district profiles, river adjacency graph, aliases & ERA5 variables
 │   ├── inventory_cleaner.py             # District normalization & multi-day interval expansion
@@ -156,21 +178,17 @@ Integrating real ultrasonic water-level telemetry from **CWC Station `ESTL303` (
 │   ├── generate_figure5_compact.py      # Compact dual-architecture & alert tier pipeline
 │   ├── generate_figure6_figure7.py      # Model 2 ROC/PR & threshold trade-off curves
 │   ├── generate_figures_8_9_10_11.py    # Feature shift, Exp 1–6 bar chart, confusion matrices & ESTL303 hydrograph
-│   ├── generate_false_alarm_reduction_table.py # Statewide CWC gauge gating summary graphic
-│   ├── probe_indiawris.py               # Probe India-WRIS river water level endpoints across Assam
-│   └── find_all_cwc_stations.py         # Scan active CWC stations across district naming variants
+│   └── generate_false_alarm_reduction_table.py # Statewide CWC gauge gating summary graphic
 ├── models/                              # Pre-trained calibrated models for immediate inference
 ├── data/
-│   ├── raw/                             # Raw India-WRIS telemetry & swagger metadata (ERA5 NetCDFs gitignored)
+│   ├── raw/                             # Raw India-WRIS CWC Sonitpur telemetry (ERA5 NetCDFs gitignored)
 │   └── processed/                       # District coordinates, CWC daily stage & cleaned Assam inventory
-├── reports/
-│   ├── figures/                         # All 14 publication-ready 300 DPI visualizations
-│   ├── ASSAM_FLOOD_ML_CASE_STUDY.md     # Full technical case study
-│   ├── DATA_PREPARATION_TECHNICAL_MANUAL.md # Data engineering & QA manual
-│   ├── data_audit_report.md             # Automated data integrity audit
-│   └── model_evaluation_report.md       # Model 1 evaluation report
-├── PROJECT_HANDOVER_GUIDE.md            # Beginner-friendly walkthrough of the project
-└── EEM - prediction/                    # Earlier baseline classification experiments on Northeast Dataset.csv
+└── reports/
+    ├── figures/                         # All 14 publication-ready 300 DPI visualizations
+    ├── ASSAM_FLOOD_ML_CASE_STUDY.md
+    ├── DATA_PREPARATION_TECHNICAL_MANUAL.md
+    ├── data_audit_report.md
+    └── model_evaluation_report.md
 ```
 
 ---
@@ -179,8 +197,8 @@ Integrating real ultrasonic water-level telemetry from **CWC Station `ESTL303` (
 
 ### 1. Environment Setup
 ```bash
-git clone <your-repo-url>
-cd EEM
+git clone https://github.com/Krishnanshu06/Assam-Flood-prediction.git
+cd Assam-Flood-prediction
 python -m venv .venv
 # Windows PowerShell:
 .venv\Scripts\Activate.ps1
@@ -226,14 +244,6 @@ python scripts/generate_figure6_figure7.py
 python scripts/generate_figures_8_9_10_11.py
 python scripts/generate_false_alarm_reduction_table.py
 ```
-
----
-
-## Technical Documentation
-- **[Case Study (`reports/ASSAM_FLOOD_ML_CASE_STUDY.md`)](reports/ASSAM_FLOOD_ML_CASE_STUDY.md)** — End-to-end hydrology, Accuracy Paradox analysis, and failure modes.
-- **[Data Preparation Manual (`reports/DATA_PREPARATION_TECHNICAL_MANUAL.md`)](reports/DATA_PREPARATION_TECHNICAL_MANUAL.md)** — Historical district name harmonization, Haversine grid matching, and unit conversions.
-- **[Project Handover Guide (`PROJECT_HANDOVER_GUIDE.md`)](PROJECT_HANDOVER_GUIDE.md)** — Accessible overview of the experimental storyline.
-- **[Experiment Benchmark Report (`experiments/EXPERIMENT_RESULTS_REPORT.md`)](experiments/EXPERIMENT_RESULTS_REPORT.md)** — Consolidated metrics across `base` and `exp1`–`exp6`.
 
 ---
 
